@@ -1,0 +1,53 @@
+﻿@page "/"
+@using BusinessLayer
+@using DataLayer.Models
+@rendermode InteractiveServer
+@inject NavigationManager NV
+@inject ICarBusiness bus
+<PageTitle>Home</PageTitle>
+
+<h1>Cars</h1>
+<div class="container">
+    <div class="row">
+@if (Cars != null)
+{
+    @foreach (var item in Cars)
+    { <div class="col-md-3">
+        <div class="card" style="width: 18rem;">
+            <img src="./slika.jpg" class="card-img-top" alt="Automobil">
+            <div class="card-body">
+                <h5 class="card-title">@item.Title</h5>
+                <p class="card-text">Godine: @item.Year</p>
+                <p class="card-text">Cena: @item.Price</p>
+                            <button type="button" @onclick="()=>Delete(item.Id)" class="btn btn-primary">Delete</button>
+            </div>
+        </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@code{
+    private List<Car>? Cars { get; set; }
+    
+
+    protected override void OnInitialized()
+    {
+        Cars = bus.GetAllSorted();
+
+
+    
+
+    }
+
+    private void Delete(int id)
+    {
+
+        Car car = bus.GetAllSorted().Find(x => x.Id == id)!;
+        if (bus.DeleteCar(car) == "Automobil obrisan")
+        {
+            OnInitialized();
+        }
+    }
+}
